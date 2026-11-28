@@ -4,7 +4,7 @@ defmodule TestFleet.MixProject do
   def project do
     [
       app: :testfleet,
-      version: "0.4.4",
+      version: "0.4.5",
       elixir: "~> 1.20",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -17,7 +17,6 @@ defmodule TestFleet.MixProject do
     ]
   end
 
-  4
   # Configuration for the OTP application.
   #
   # Type `mix help compile.app` for more information.
@@ -71,7 +70,7 @@ defmodule TestFleet.MixProject do
        compile: false,
        depth: 1},
       {:jason, "~> 1.4.5"},
-      {:lazy_html, ">= 0.1.14", only: :test},
+      {:lazy_html, ">= 0.1.16", only: :test},
       {:oban, "~> 2.24.2"},
       # OIDC login
       {:oidcc, "~> 3.9.2"},
@@ -82,8 +81,8 @@ defmodule TestFleet.MixProject do
       {:phoenix_live_reload, "~> 1.7.0", only: :dev},
       {:phoenix_live_view, "~> 1.2.15"},
       # Password hashing without a C compiler
-      {:pbkdf2_elixir, "~> 2.0"},
-      {:postgrex, "~> 0.22.4"},
+      {:pbkdf2_elixir, "~> 3.0.0"},
+      {:postgrex, "~> 0.23.0"},
       {:req, "~> 0.7.5"},
       {:sbom, "~> 0.12.1", only: :dev, runtime: false},
       {:swoosh, "~> 1.30.0"},

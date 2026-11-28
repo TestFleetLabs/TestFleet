@@ -10,6 +10,13 @@ Each version lists its changes in this order, leaving out empty sections:
 
 ## Unreleased
 
+## 0.4.5 (2026-11-28)
+
+### Enhancements
+
+- The image is built with Erlang/OTP 29.1.3 on a newer Debian trixie base
+- Update dependencies, among them Postgrex 0.23.0 and pbkdf2_elixir 3.0.0
+
 ## 0.4.4 (2026-11-21)
 
 ### Enhancements
