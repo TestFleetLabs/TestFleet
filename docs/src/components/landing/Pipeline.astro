@@ -13,6 +13,7 @@ const steps = [
 
 <div class="tf-pipeline not-content">
 	<div class="triggers">
+		<span class="label">Triggers</span>
 		{triggers.map((trigger) => <span class="trigger">{trigger}</span>)}
 	</div>
 	<ol>
@@ -32,70 +33,67 @@ const steps = [
 
 <style>
 	.tf-pipeline {
-		display: grid;
-		gap: 1rem;
-		padding: 1.25rem;
-		border: 1px solid var(--tf-border);
-		border-radius: 0.9rem;
+		border: 1px solid var(--tf-border-strong);
+		border-radius: 6px;
 		background: var(--tf-surface);
+		font-size: var(--sl-text-sm);
 	}
 
 	.triggers {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 0.5rem;
+		padding: 0.9rem 1.1rem;
+		border-bottom: 1px solid var(--tf-border);
+	}
+
+	.label {
+		margin-inline-end: 0.25rem;
+		color: var(--sl-color-gray-3);
 	}
 
 	.trigger {
-		padding: 0.25rem 0.7rem;
-		border: 1px dashed color-mix(in srgb, var(--sl-color-accent) 60%, transparent);
-		border-radius: 0.5rem;
+		padding: 0.15rem 0.6rem;
+		border: 1px solid var(--tf-border-strong);
+		border-radius: 4px;
 		color: var(--sl-color-gray-1);
-		font-size: var(--sl-text-sm);
+		font-weight: 500;
 	}
 
 	ol {
-		display: grid;
-		gap: 0.6rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	li {
-		position: relative;
 		display: grid;
-		grid-template-columns: auto 1fr;
-		align-items: start;
-		gap: 0.8rem;
+		grid-template-columns: 1.5rem 1fr;
+		gap: 0.75rem;
 		margin: 0;
-		padding: 0.8rem 0.9rem;
-		border-radius: 0.7rem;
-		background: var(--tf-surface-raised);
-		border: 1px solid var(--tf-border);
+		padding: 0.9rem 1.1rem;
+	}
+
+	li + li {
+		border-top: 1px solid var(--tf-border);
 	}
 
 	.num {
-		display: grid;
-		place-items: center;
-		width: 1.6rem;
-		height: 1.6rem;
-		border-radius: 50%;
-		background: var(--sl-color-accent);
-		color: #fff;
-		font-size: var(--sl-text-xs);
-		font-weight: 700;
+		color: var(--sl-color-accent);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
 	}
 
 	li div {
 		display: flex;
 		flex-direction: column;
 		gap: 0.15rem;
-		font-size: var(--sl-text-sm);
 	}
 
 	strong {
 		color: var(--sl-color-white);
+		font-weight: 600;
 	}
 
 	li div span {

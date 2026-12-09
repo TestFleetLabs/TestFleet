@@ -54,92 +54,95 @@ const features = [
 ] as const;
 ---
 
-<section class="tf-features not-content" aria-label="Features">
-	{
-		features.map((feature) => (
-			<a class="card" href={withBase(feature.href)}>
-				<span class="icon">
-					<HeroIcon name={feature.icon} />
-				</span>
-				<h3>{feature.title}</h3>
-				<p>{feature.text}</p>
-			</a>
-		))
-	}
+<section class="tf-features not-content" aria-labelledby="features-title">
+	<h2 id="features-title">What TestFleet takes care of</h2>
+	<ul>
+		{
+			features.map((feature) => (
+				<li>
+					<a href={withBase(feature.href)}>
+						<span class="title">
+							<HeroIcon name={feature.icon} class="icon" />
+							{feature.title}
+						</span>
+						<span class="text">{feature.text}</span>
+					</a>
+				</li>
+			))
+		}
+	</ul>
 </section>
 
 <style>
 	.tf-features {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-		gap: 1rem;
-		padding-bottom: clamp(2.5rem, 2rem + 4vw, 5rem);
+		padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+		border-top: 1px solid var(--tf-border);
 	}
 
-	.card {
-		display: flex;
-		flex-direction: column;
-		gap: 0.55rem;
-		padding: 1.25rem;
-		border: 1px solid var(--tf-border);
-		border-radius: 0.9rem;
-		background: var(--tf-surface);
-		color: inherit;
-		text-decoration: none;
-		transition:
-			transform 180ms ease,
-			border-color 180ms ease,
-			box-shadow 180ms ease;
-	}
-
-	.card:hover,
-	.card:focus-visible {
-		transform: translateY(-2px);
-		border-color: color-mix(in srgb, var(--sl-color-accent) 55%, transparent);
-		box-shadow: 0 14px 30px -18px var(--tf-glow);
-	}
-
-	.icon {
-		display: grid;
-		place-items: center;
-		width: 2.4rem;
-		height: 2.4rem;
-		border-radius: 0.65rem;
-		background: var(--sl-color-accent-low);
-		color: var(--sl-color-accent-high);
-		transition: transform 180ms ease;
-	}
-
-	:root[data-theme='light'] .icon {
-		color: var(--sl-color-accent);
-	}
-
-	.card:hover .icon {
-		transform: rotate(-6deg);
-	}
-
-	.icon :global(svg) {
-		width: 1.35rem;
-		height: 1.35rem;
-	}
-
-	h3 {
-		margin: 0.35rem 0 0;
-		font-size: var(--sl-text-lg);
+	h2 {
+		margin: 0 0 2rem;
+		font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+		line-height: 1.2;
+		letter-spacing: -0.015em;
+		font-weight: 600;
 		color: var(--sl-color-white);
 	}
 
-	p {
+	ul {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: 3rem;
 		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		margin: 0;
+		border-top: 1px solid var(--tf-border);
+	}
+
+	a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		padding-block: 1.1rem 1.25rem;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.title {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+
+	.title :global(.icon) {
+		flex: none;
+		width: 1.15rem;
+		height: 1.15rem;
+		color: var(--sl-color-accent);
+	}
+
+	.text {
+		padding-inline-start: 1.75rem;
 		color: var(--sl-color-gray-2);
 		font-size: var(--sl-text-sm);
 		line-height: 1.6;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.card,
-		.icon {
-			transition: none;
+	a:hover .title,
+	a:focus-visible .title {
+		color: var(--sl-color-accent);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	@media (min-width: 50rem) {
+		ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 </style>

@@ -6,7 +6,7 @@ editUrl: false
 lastUpdated: false
 pagefind: false
 hero:
-  title: Tests belong to the application. <span class="accent">Execution belongs to TestFleet.</span>
+  title: Tests belong to the application. <span class="second">Execution belongs to TestFleet.</span>
   tagline: Ship your end-to-end suite as a container image. TestFleet schedules it, runs it in isolation against each environment, streams its output, keeps its results, and tells you when something breaks.
   actions:
     - text: Quick start
@@ -14,8 +14,7 @@ hero:
       icon: right-arrow
     - text: Read the docs
       link: /start/introduction/
-      variant: minimal
-      icon: open-book
+      variant: secondary
 ---
 
 import Frameworks from "../../components/landing/Frameworks.astro"
@@ -29,7 +28,7 @@ import CallToAction from "../../components/landing/CallToAction.astro"
 
 <Features />
 
-<Section eyebrow="The contract" title="Your suite stays yours. It only needs to fit in a container.">
+<Section title="Your suite stays yours. It only needs to fit in a container.">
 
 The suite lives in the application's repository, versioned with the code it tests. TestFleet asks for very little:
 
@@ -44,7 +43,7 @@ That is the whole contract. Playwright, Cypress, pytest, or a shell script all f
 
 <Fragment slot="visual">
 
-```dockerfile title="Dockerfile"
+```dockerfile title="Dockerfile" wrap hangingIndent=2
 FROM mcr.microsoft.com/playwright:v1.56.0-noble
 WORKDIR /suite
 COPY package*.json ./
@@ -55,10 +54,13 @@ USER pwuser
 CMD ["npx", "playwright", "test"]
 ```
 
-```text title="What the container gets"
-BASE_URL=https://staging.portal.example.com    # from the environment
-API_TOKEN=••••••••                             # a secret, masked in logs
-TestFleet_RUN_ID=1842                          # set by TestFleet
+```sh title="What the container gets" frame="code" wrap hangingIndent=2
+# From the environment
+BASE_URL=https://staging.portal.example.com
+# A secret, masked in logs
+API_TOKEN=••••••••
+# Set by TestFleet
+TestFleet_RUN_ID=1842
 TestFleet_ENVIRONMENT=staging
 TestFleet_ARTIFACTS_DIR=/TestFleet/artifacts
 ```
@@ -66,7 +68,7 @@ TestFleet_ARTIFACTS_DIR=/TestFleet/artifacts
 </Fragment>
 </Section>
 
-<Section eyebrow="One pipeline" title="Run now, on a schedule, or from CI. Same path every time." flip>
+<Section title="Run now, on a schedule, or from CI. Same path every time." flip>
 
 A click, a cron schedule, and an API call all create the same queued run. The dispatcher starts it when the global limit and the environment's own limit allow, so a burst of runs never overloads the host or the environment they test.
 
@@ -77,7 +79,7 @@ Each run records the exact image digest it used, so a run from last month can be
 </Fragment>
 </Section>
 
-<Section eyebrow="Honest results" title="A failing test is not a broken registry.">
+<Section title="A failing test is not a broken registry.">
 
 TestFleet keeps **failed** (your tests found a problem) apart from **error** (TestFleet could not run them). An unreachable registry, a missing image, or a container killed for memory never shows up as a red test.
 
@@ -90,7 +92,7 @@ The exit code and the JUnit report decide together: a suite that crashes in its 
 </Fragment>
 </Section>
 
-<Section eyebrow="CI integration" title="Deploy, test, and gate the release in one step." flip>
+<Section title="Deploy, test, and gate the release in one step." flip>
 
 After a deployment, the pipeline points the test definition at the matching E2E image, starts a run, streams its log into the job, and fails the job unless the run passed. One script for POSIX shells, one for PowerShell.
 
@@ -98,7 +100,7 @@ After a deployment, the pipeline points the test definition at the matching E2E 
 
 <Fragment slot="visual">
 
-```yaml title=".github/workflows/deploy.yml"
+```yaml title=".github/workflows/deploy.yml" wrap hangingIndent=2
 e2e:
   needs: deploy-staging
   runs-on: [self-hosted]
@@ -111,7 +113,7 @@ e2e:
         TESTFLEET_TOKEN: ${{ secrets.TESTFLEET_TOKEN }}
 ```
 
-```text title="Job output"
+```text title="Job output" wrap hangingIndent=2
 TestFleet: e2e now uses ghcr.io/acme/portal-e2e:1.4.2
 TestFleet: run 1842 of ghcr.io/acme/portal-e2e:1.4.2 on staging
 …the suite's output, as it runs…
@@ -121,7 +123,7 @@ TestFleet: run 1842 passed (41 passed, 0 failed, 3 skipped)
 </Fragment>
 </Section>
 
-<Section eyebrow="Self-hosted" title="Your network, your data, one Docker host.">
+<Section title="Your network, your&nbsp;data, one Docker host.">
 
 TestFleet runs as three containers: the app, PostgreSQL, and a Docker socket proxy that only allows the calls TestFleet needs. Test containers run on their own network and cannot reach TestFleet's database.
 
@@ -131,7 +133,7 @@ It runs on any 64-bit Linux host with Docker, `amd64` or `arm64`, down to a Rasp
 
 <Fragment slot="visual">
 
-```sh title="On the server"
+```sh title="On the server" frame="code" wrap hangingIndent=2
 curl -fsSLO https://raw.githubusercontent.com/TestFleetLabs/TestFleet/main/deploy/compose.yaml
 curl -fsSL -o .env https://raw.githubusercontent.com/TestFleetLabs/TestFleet/main/deploy/.env.example
 # fill in PHX_HOST, SECRET_KEY_BASE, CLOAK_KEY, POSTGRES_PASSWORD

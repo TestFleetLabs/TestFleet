@@ -7,6 +7,8 @@ import { withBase } from '../lib/links';
 const { data } = Astro.locals.starlightRoute.entry;
 const { title = data.title, tagline, actions = [] } = data.hero || {};
 
+const facts = ['Self-hosted', 'Any test framework', 'amd64 and arm64', 'AGPL-3.0'];
+
 const lines: { text: string; kind?: 'ok' | 'skip' | 'muted' | 'masked' | 'summary' }[] = [
 	{ text: 'Running 44 tests using 4 workers', kind: 'muted' },
 	{ text: '  ✓  login › signs in with single sign-on (2.1s)', kind: 'ok' },
@@ -21,10 +23,6 @@ const lines: { text: string; kind?: 'ok' | 'skip' | 'muted' | 'masked' | 'summar
 
 <section class="tf-hero">
 	<div class="copy">
-		<p class="eyebrow">
-			<span class="pulse" aria-hidden="true"></span>
-			Self-hosted · any test framework · one Docker host
-		</p>
 		<h1 id="_top" data-page-title set:html={title} />
 		{tagline && <p class="tagline" set:html={tagline} />}
 		{
@@ -38,21 +36,27 @@ const lines: { text: string; kind?: 'ok' | 'skip' | 'muted' | 'masked' | 'summar
 				</div>
 			)
 		}
+		<ul class="facts" aria-label="At a glance">
+			{facts.map((fact) => <li>{fact}</li>)}
+		</ul>
 	</div>
 
-	<figure class="console not-content" aria-label="A run of a Playwright suite in TestFleet">
-		<div class="chrome">
-			<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-			<span class="where">Run #1842 · customer-portal / e2e / staging</span>
-		</div>
-		<div class="facts">
-			<span class="status"><span class="dot" aria-hidden="true"></span>passed</span>
-			<span class="fact">ghcr.io/acme/portal-e2e:1.4.2</span>
-			<span class="fact">via CI pipeline</span>
-		</div>
-		<pre class="log"><code>{
+	<figure class="run not-content" aria-label="A run of a Playwright suite in TestFleet">
+		<header class="run-head">
+			<div class="run-title">
+				<strong>Run #1842</strong>
+				<span>customer-portal / e2e / staging</span>
+			</div>
+			<span class="status">passed</span>
+		</header>
+		<dl class="run-meta">
+			<div><dt>Image</dt><dd><code>ghcr.io/acme/portal-e2e:1.4.2</code></dd></div>
+			<div><dt>Trigger</dt><dd>CI pipeline</dd></div>
+			<div><dt>Duration</dt><dd>2m 24s</dd></div>
+		</dl>
+		<pre class="log" tabindex="0"><code>{
 			lines.map((line, i) => (
-				<span class={`line ${line.kind ?? ''}`} style={`--i: ${i}`}>
+				<span class={`line ${line.kind ?? ''}`}>
 					<span class="seq" aria-hidden="true">{i + 1}</span>
 					<span class="text">{line.kind === 'masked'
 						? [line.text.replace('[MASKED]', ''), <mark>[MASKED]</mark>]
@@ -60,214 +64,189 @@ const lines: { text: string; kind?: 'ok' | 'skip' | 'muted' | 'masked' | 'summar
 				</span>
 			))
 		}</code></pre>
-		<div class="results">
-			<span class="count ok"><strong>41</strong> passed</span>
-			<span class="count fail"><strong>0</strong> failed</span>
-			<span class="count skip"><strong>3</strong> skipped</span>
-			<span class="artifacts">junit.xml · playwright-report/ · 2 traces</span>
-		</div>
+		<footer class="run-foot">
+			<span class="count"><strong class="ok">41</strong> passed</span>
+			<span class="count"><strong>0</strong> failed</span>
+			<span class="count"><strong>3</strong> skipped</span>
+			<span class="artifacts">junit.xml, playwright-report/, 2 traces</span>
+		</footer>
 	</figure>
 </section>
 
 <style>
 	.tf-hero {
-		position: relative;
 		display: grid;
-		/* minmax(0, …): the console's unwrapped lines must scroll, not widen the page */
+		/* minmax(0, …): the log's unwrapped lines must scroll, not widen the page */
 		grid-template-columns: minmax(0, 1fr);
-		gap: 3rem;
+		gap: 2.5rem;
 		align-items: center;
-		padding-block: 2rem 1rem;
-	}
-
-	/* A soft glow behind the console, in the accent colour */
-	.tf-hero::before {
-		content: '';
-		position: absolute;
-		inset: -6rem 0 auto auto;
-		width: min(42rem, 100%);
-		aspect-ratio: 1;
-		// background: radial-gradient(closest-side, var(--tf-glow), transparent);
-		pointer-events: none;
-		z-index: -1;
+		padding-block: 1.5rem 0.5rem;
 	}
 
 	.copy {
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
-		gap: 1.25rem;
-	}
-
-	.eyebrow {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.6rem;
-		width: fit-content;
-		margin: 0;
-		padding: 0.3rem 0.85rem;
-		border: 1px solid var(--tf-border);
-		border-radius: 999px;
-		background: var(--tf-surface);
-		color: var(--sl-color-gray-2);
-		font-size: var(--sl-text-sm);
-	}
-
-	.pulse {
-		width: 0.5rem;
-		height: 0.5rem;
-		border-radius: 50%;
-		background: var(--tf-passed);
-		box-shadow: 0 0 0 0 var(--tf-passed);
-		animation: pulse 2.4s ease-out infinite;
-	}
-
-	@keyframes pulse {
-		0% {
-			box-shadow: 0 0 0 0 color-mix(in srgb, var(--tf-passed) 60%, transparent);
-		}
-		70%,
-		100% {
-			box-shadow: 0 0 0 0.5rem transparent;
-		}
+		align-items: flex-start;
 	}
 
 	h1 {
 		margin: 0;
-		font-size: clamp(2.2rem, 1.2rem + 3.6vw, 3.75rem);
-		line-height: 1.05;
-		letter-spacing: -0.03em;
-		font-weight: 700;
+		max-width: 18ch;
+		font-size: clamp(2rem, 1.35rem + 2.2vw, 3rem);
+		line-height: 1.12;
+		letter-spacing: -0.022em;
+		font-weight: 600;
 		color: var(--sl-color-white);
 		text-wrap: balance;
 	}
 
-	h1 :global(.accent) {
-		background: linear-gradient(100deg, var(--sl-color-accent) 10%, #b26bff 90%);
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
+	/* The second sentence, in the secondary text colour */
+	h1 :global(.second) {
+		color: var(--sl-color-gray-3);
 	}
 
 	.tagline {
-		margin: 0;
-		max-width: 36rem;
-		font-size: clamp(var(--sl-text-base), 0.9rem + 0.5vw, var(--sl-text-xl));
-		line-height: 1.55;
+		margin: 1.25rem 0 0;
+		max-width: 34rem;
+		font-size: var(--sl-text-lg);
+		line-height: 1.6;
 		color: var(--sl-color-gray-2);
 	}
 
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75rem 1.25rem;
-		margin-top: 0.5rem;
+		gap: 0.75rem;
+		margin-top: 2rem;
 	}
 
-	.actions :global(.sl-link-button) {
-		transition:
-			transform 160ms ease,
-			box-shadow 160ms ease;
+	/* A two-column grid (no separators to dangle), one line with middots on wide screens */
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(2, max-content);
+		gap: 0.35rem 1.5rem;
+		margin: 2rem 0 0;
+		padding: 1.25rem 0 0;
+		border-top: 1px solid var(--tf-border);
+		list-style: none;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
 	}
 
-	.actions :global(.sl-link-button.primary:hover) {
-		transform: translateY(-1px);
-		box-shadow: 0 8px 24px -8px var(--tf-glow);
+	.facts li {
+		margin: 0;
 	}
 
-	/* The console */
-	.console {
+	/* From 75rem the copy column is wide enough for the whole line */
+	@media (min-width: 75rem) {
+		.facts {
+			display: flex;
+			gap: 0.6rem;
+		}
+
+		.facts li:not(:last-child)::after {
+			content: '·';
+			margin-inline-start: 0.6rem;
+			color: var(--sl-color-gray-4);
+		}
+	}
+
+	/* The run, as the app's run page shows it */
+	.run {
 		margin: 0;
 		min-width: 0;
-		border: 1px solid var(--tf-border);
-		border-radius: 0.9rem;
-		background: var(--tf-terminal);
-		color: var(--tf-terminal-text);
-		box-shadow:
-			0 1px 0 rgb(255 255 255 / 0.04) inset,
-			0 30px 60px -30px rgb(10 12 30 / 0.55);
+		border: 1px solid var(--tf-border-strong);
+		border-radius: 6px;
+		background: var(--tf-surface);
+		box-shadow: 0 12px 32px -20px rgb(0 0 0 / 0.45);
 		overflow: hidden;
-		font-size: 0.8125rem;
+		font-size: var(--sl-text-sm);
 	}
 
-	.chrome {
+	.run-head {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
-		padding: 0.65rem 0.9rem;
-		border-bottom: 1px solid rgb(255 255 255 / 0.07);
-		color: #9ea3bd;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.9rem 1.1rem;
+		border-bottom: 1px solid var(--tf-border);
 	}
 
-	.dots {
-		display: inline-flex;
-		gap: 0.35rem;
-	}
-
-	.dots i {
-		width: 0.6rem;
-		height: 0.6rem;
-		border-radius: 50%;
-		background: rgb(255 255 255 / 0.14);
-	}
-
-	.where {
-		overflow: hidden;
-		white-space: nowrap;
-		text-overflow: ellipsis;
-		font-family: var(--__sl-font-mono);
-		font-size: 0.75rem;
-	}
-
-	.facts {
+	.run-title {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.8rem 0.9rem 0.2rem;
+		align-items: baseline;
+		gap: 0.15rem 0.75rem;
+		min-width: 0;
 	}
 
-	.status {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		padding: 0.15rem 0.6rem;
-		border-radius: 999px;
-		background: rgb(47 191 155 / 0.14);
-		color: #4fd8b4;
+	.run-title strong {
+		color: var(--sl-color-white);
 		font-weight: 600;
 	}
 
-	.status .dot {
-		width: 0.45rem;
-		height: 0.45rem;
-		border-radius: 50%;
-		background: currentColor;
+	.run-title span {
+		color: var(--sl-color-gray-3);
 	}
 
-	.fact {
-		padding: 0.15rem 0.55rem;
-		border-radius: 0.4rem;
-		background: rgb(255 255 255 / 0.06);
-		color: #b4b8cf;
-		font-family: var(--__sl-font-mono);
-		font-size: 0.72rem;
+	.status {
+		flex: none;
+		padding: 0.1rem 0.55rem;
+		border: 1px solid color-mix(in srgb, var(--tf-passed) 45%, transparent);
+		border-radius: 4px;
+		background: color-mix(in srgb, var(--tf-passed) 12%, transparent);
+		color: var(--tf-passed);
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+	}
+
+	.run-meta {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), auto));
+		justify-content: start;
+		gap: 0.5rem 2rem;
+		margin: 0;
+		padding: 0.85rem 1.1rem;
+	}
+
+	.run-meta div {
+		min-width: 0;
+	}
+
+	.run-meta dt {
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-xs);
+	}
+
+	.run-meta dd {
+		margin: 0.1rem 0 0;
+		color: var(--sl-color-gray-1);
+		overflow-wrap: anywhere;
+	}
+
+	.run-meta code {
+		padding: 0;
+		background: none;
+		font-size: 0.8rem;
 	}
 
 	.log {
 		margin: 0;
-		padding: 0.8rem 0.9rem;
-		background: transparent;
-		border: 0;
+		padding: 0.85rem 1.1rem;
+		border-block: 1px solid var(--tf-border);
+		border-inline: 0;
+		border-radius: 0;
+		background: var(--tf-code);
 		overflow-x: auto;
 		line-height: 1.7;
 	}
 
 	.log code {
 		display: grid;
-		background: none;
 		padding: 0;
-		color: inherit;
+		background: none;
+		color: var(--sl-color-gray-2);
 		font-size: 0.78rem;
 	}
 
@@ -275,21 +254,13 @@ const lines: { text: string; kind?: 'ok' | 'skip' | 'muted' | 'masked' | 'summar
 	.line {
 		display: flex;
 		white-space: nowrap;
-		animation: appear 420ms ease-out both;
-		animation-delay: calc(var(--i) * 260ms + 300ms);
-	}
-
-	@keyframes appear {
-		from {
-			opacity: 0;
-			transform: translateY(3px);
-		}
 	}
 
 	.seq {
 		flex: none;
 		width: 2.2em;
-		color: #565b78;
+		color: var(--sl-color-gray-4);
+		font-variant-numeric: tabular-nums;
 		user-select: none;
 	}
 
@@ -297,66 +268,56 @@ const lines: { text: string; kind?: 'ok' | 'skip' | 'muted' | 'masked' | 'summar
 		white-space: pre;
 	}
 
-	.line.ok {
-		color: #8fe3c7;
-	}
-	.line.skip {
-		color: #8a8fa8;
-	}
-	.line.muted {
-		color: #a9aecb;
-	}
-	.line.summary {
-		color: #ffffff;
-		font-weight: 600;
-	}
-	.line mark {
-		padding: 0 0.25rem;
-		border-radius: 0.25rem;
-		background: rgb(245 158 59 / 0.18);
-		color: #ffc27a;
+	.line.ok .text {
+		color: var(--tf-passed);
 	}
 
-	.results {
+	.line.skip .text,
+	.line.muted .text {
+		color: var(--sl-color-gray-3);
+	}
+
+	.line.summary .text {
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+
+	.line mark {
+		padding: 0 0.2rem;
+		border-radius: 3px;
+		background: color-mix(in srgb, var(--tf-error) 16%, transparent);
+		color: var(--tf-error);
+	}
+
+	.run-foot {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0.35rem 1.1rem;
-		padding: 0.75rem 0.9rem;
-		border-top: 1px solid rgb(255 255 255 / 0.07);
-		background: rgb(255 255 255 / 0.025);
-		color: #a9aecb;
+		gap: 0.35rem 1.25rem;
+		padding: 0.8rem 1.1rem;
+		color: var(--sl-color-gray-3);
 	}
 
 	.count strong {
-		font-size: 1rem;
-		color: #ffffff;
+		color: var(--sl-color-white);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
 	}
-	.count.ok strong {
-		color: #4fd8b4;
-	}
-	.count.fail strong {
-		color: #ff8aa0;
+
+	.count strong.ok {
+		color: var(--tf-passed);
 	}
 
 	.artifacts {
 		margin-inline-start: auto;
-		font-family: var(--__sl-font-mono);
-		font-size: 0.72rem;
-		color: #7d82a0;
+		font-size: var(--sl-text-xs);
 	}
 
 	@media (min-width: 60rem) {
 		.tf-hero {
-			grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-			padding-block: clamp(3rem, 2rem + 6vmin, 6rem) 2rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.pulse,
-		.line {
-			animation: none;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+			gap: 4rem;
+			padding-block: clamp(2.5rem, 1.5rem + 5vmin, 4.5rem) 1rem;
 		}
 	}
 </style>

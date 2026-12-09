@@ -1,60 +1,55 @@
 ---
 // "Whatever your suite uses": TestFleet only sees a container.
-const names = ['Playwright', 'Cypress', 'Selenium', 'pytest', 'Jest', 'xUnit', 'k6', 'a shell script'];
+const names = ['Playwright', 'Cypress', 'Selenium', 'pytest', 'Jest', 'xUnit', 'k6'];
 ---
 
 <div class="tf-frameworks not-content">
-	<p>Runs any suite that fits in a container</p>
-	<ul>
-		{names.map((name) => <li>{name}</li>)}
-	</ul>
+	<p>
+		<span class="lead">Runs any suite that fits in a container:</span>
+		<span class="names">
+			{names.map((name) => <span class="name">{name}</span>)}
+			<span class="name">or a shell script</span>
+		</span>
+	</p>
 </div>
 
 <style>
 	.tf-frameworks {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.9rem;
-		padding-block: 1.5rem 2.5rem;
+		padding-block: 2.5rem 3rem;
 	}
 
 	p {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.5rem 1.25rem;
 		margin: 0;
 		color: var(--sl-color-gray-3);
 		font-size: var(--sl-text-sm);
 	}
 
-	ul {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.5rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
+	/* On a phone the lead sits on its own line above the names */
+	.lead {
+		flex-basis: 100%;
 	}
 
-	li {
-		margin: 0;
-		padding: 0.35rem 0.85rem;
-		border: 1px solid var(--tf-border);
-		border-radius: 999px;
-		background: var(--tf-surface);
+	.names {
+		display: contents;
+	}
+
+	@media (min-width: 50rem) {
+		.lead {
+			flex-basis: auto;
+		}
+	}
+
+	.name {
 		color: var(--sl-color-gray-1);
-		font-size: var(--sl-text-sm);
-		transition:
-			border-color 160ms ease,
-			color 160ms ease;
+		font-weight: 500;
 	}
 
-	li:hover {
-		border-color: var(--sl-color-accent);
-		color: var(--sl-color-white);
-	}
-
-	li:last-child {
-		font-style: italic;
-		color: var(--sl-color-gray-2);
+	.name:last-child {
+		color: var(--sl-color-gray-3);
+		font-weight: 400;
 	}
 </style>
