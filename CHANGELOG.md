@@ -10,6 +10,12 @@ Each version lists its changes in this order, leaving out empty sections:
 
 ## Unreleased
 
+## 0.4.6 (2026-12-09)
+
+### Enhancements
+
+- Update dependencies, among them Ecto 3.15.0, Phoenix LiveView 1.2.16, and Swoosh 1.31.0
+
 ## 0.4.5 (2026-11-28)
 
 ### Enhancements
