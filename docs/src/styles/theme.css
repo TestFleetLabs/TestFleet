@@ -1,66 +1,136 @@
 /*
- * TestFleet's colours on top of Starlight. The accent is the indigo of the app's
- * primary colour (assets/css/app.css); grays lean slightly blue like its base.
- * Starlight's dark theme is :root, the light theme is [data-theme='light'].
+ * TestFleet's look on top of Starlight: neutral, slightly cool greys and the
+ * logo's indigo as the only accent. Starlight's dark theme is :root, the light
+ * theme is [data-theme='light'].
  */
 
+/* Public Sans, self-hosted (a variable font: one file per subset, every weight) */
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/public-sans-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/public-sans-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --sl-color-accent-low: #1d1a4d;
-  --sl-color-accent: #6b61f5;
-  --sl-color-accent-high: #cfcbff;
+  --sl-font: "Public Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --sl-color-accent-low: #1e1b45;
+  --sl-color-accent: #7b72f7;
+  --sl-color-accent-high: #d4d0ff;
 
   --sl-color-white: #ffffff;
-  --sl-color-gray-1: #e9ebf2;
-  --sl-color-gray-2: #c1c5d3;
-  --sl-color-gray-3: #8a90a5;
-  --sl-color-gray-4: #555b70;
-  --sl-color-gray-5: #353a4c;
-  --sl-color-gray-6: #22263a;
-  --sl-color-black: #151826;
+  --sl-color-gray-1: #e8eaee;
+  --sl-color-gray-2: #c3c7cf;
+  --sl-color-gray-3: #8d939f;
+  --sl-color-gray-4: #4f5562;
+  --sl-color-gray-5: #30343c;
+  --sl-color-gray-6: #1d2026;
+  --sl-color-black: #131519;
 
   /* Run statuses, as the app colours them */
-  --tf-passed: #2fbf9b;
-  --tf-failed: #f0506e;
-  --tf-error: #f59e3b;
-  --tf-neutral: #8a90a5;
-  --tf-active: #6b9cff;
+  --tf-passed: #34c79f;
+  --tf-failed: #f0566f;
+  --tf-error: #f2a24a;
+  --tf-neutral: #8d939f;
+  --tf-active: #6ea0ff;
 
-  --tf-surface: #1b1e2e;
-  --tf-surface-raised: #23273a;
-  --tf-border: rgb(255 255 255 / 0.09);
-  --tf-glow: rgb(107 97 245 / 0.32);
-  --tf-terminal: #0f1120;
-  --tf-terminal-text: #d7daea;
+  --tf-surface: #181a1f;
+  --tf-code: #101216;
+  --tf-border: rgb(255 255 255 / 0.1);
+  --tf-border-strong: rgb(255 255 255 / 0.16);
+  --tf-button-text: #ffffff;
+  --tf-button: #5b50e8;
+  --tf-button-hover: #6c62f2;
 }
 
 :root[data-theme="light"] {
-  --sl-color-accent-low: #e2dfff;
+  --sl-color-accent-low: #e7e5fd;
   --sl-color-accent: #4a3fd8;
-  --sl-color-accent-high: #241b75;
+  --sl-color-accent-high: #2a2185;
 
-  --sl-color-white: #141726;
-  --sl-color-gray-1: #23273a;
-  --sl-color-gray-2: #3b4055;
-  --sl-color-gray-3: #5d6378;
-  --sl-color-gray-4: #8d93a6;
-  --sl-color-gray-5: #c7cbd8;
-  --sl-color-gray-6: #eceef4;
-  --sl-color-gray-7: #f6f7fa;
+  --sl-color-white: #14161a;
+  --sl-color-gray-1: #22252b;
+  --sl-color-gray-2: #3b3f48;
+  --sl-color-gray-3: #5b616d;
+  --sl-color-gray-4: #8d939f;
+  --sl-color-gray-5: #d3d6dc;
+  --sl-color-gray-6: #eceef1;
+  --sl-color-gray-7: #f6f7f9;
   --sl-color-black: #ffffff;
 
-  --tf-passed: #0f8f72;
-  --tf-failed: #d02c4c;
-  --tf-error: #b8650b;
-  --tf-neutral: #6b7186;
-  --tf-active: #2f63d6;
+  --tf-passed: #0d8a6c;
+  --tf-failed: #cc2a48;
+  --tf-error: #a85a07;
+  --tf-neutral: #5b616d;
+  --tf-active: #2a5fd0;
 
-  --tf-surface: #f7f7fc;
-  --tf-surface-raised: #ffffff;
-  --tf-border: rgb(20 23 38 / 0.1);
-  --tf-glow: rgb(74 63 216 / 0.18);
-  /* The terminal stays dark in both themes */
-  --tf-terminal: #12142a;
-  --tf-terminal-text: #d7daea;
+  --tf-surface: #f7f8fa;
+  --tf-code: #f1f3f5;
+  --tf-border: rgb(20 22 26 / 0.12);
+  --tf-border-strong: rgb(20 22 26 / 0.2);
+  --tf-button-text: #ffffff;
+  --tf-button: #4a3fd8;
+  --tf-button-hover: #3d33c2;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--sl-color-accent) 32%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--sl-color-accent);
+  outline-offset: 2px;
+}
+
+/* Buttons: rectangles with a small radius, a solid accent for the primary one */
+.sl-link-button {
+  border-radius: 6px;
+  font-weight: 500;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.sl-link-button.primary {
+  border-color: var(--tf-button);
+  background: var(--tf-button);
+  color: var(--tf-button-text);
+}
+
+.sl-link-button.primary:hover {
+  border-color: var(--tf-button-hover);
+  background: var(--tf-button-hover);
+  color: var(--tf-button-text);
+}
+
+.sl-link-button.secondary {
+  border-color: var(--tf-border-strong);
+  background: transparent;
+  color: var(--sl-color-white);
+}
+
+.sl-link-button.secondary:hover {
+  border-color: var(--sl-color-gray-4);
+  background: var(--sl-color-gray-6);
+  color: var(--sl-color-white);
 }
 
 /* Tables in reference pages: let wide ones scroll instead of squeezing */
