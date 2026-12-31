@@ -1,6 +1,6 @@
 services:
   db:
-    image: postgres:18-alpine
+    image: postgres:18.7-alpine
     environment:
       - POSTGRES_PASSWORD=postgres
       - POSTGRES_USER=postgres
@@ -12,7 +12,7 @@ services:
   # Exposes a restricted Docker Engine API over HTTP, so TestFleet never
   # touches the raw socket. Point DOCKER_HOST at tcp://localhost:2375.
   docker-socket-proxy:
-    image: tecnativa/docker-socket-proxy:v0.5.0
+    image: tecnativa/docker-socket-proxy:3.4
     environment:
       - CONTAINERS=1
       - IMAGES=1
@@ -29,7 +29,7 @@ services:
   # Private registry for the Docker integration tests (profile "registry").
   # Credentials: fixture / fixture-password. Port 5000 is reserved on many Windows machines.
   registry:
-    image: registry:3
+    image: registry:3.1.5
     profiles: [registry]
     environment:
       - REGISTRY_AUTH=htpasswd
@@ -46,7 +46,7 @@ services:
   #   OIDC_ISSUER=http://localhost:8180/realms/testfleet OIDC_CLIENT_ID=testfleet
   #   OIDC_CLIENT_SECRET=testfleet-dev-secret
   keycloak:
-    image: quay.io/keycloak/keycloak:26.0
+    image: quay.io/keycloak/keycloak:26.8.4
     profiles: [oidc]
     command: start-dev --import-realm --http-port=8180
     environment:

@@ -3,7 +3,7 @@ title: Playwright example
 description: Package a Playwright suite as a TestFleet image, with JUnit results, an HTML report, and traces.
 ---
 
-import { FileTree, Steps } from "@astrojs/starlight/components"
+import { FileTree, Steps } from '@astrojs/starlight/components'
 
 This example packages an existing Playwright suite. The same pattern works for Cypress, WebdriverIO, or pytest: start from an image with the browsers installed, copy the suite in, and point its reporters at `TestFleet_ARTIFACTS_DIR`.
 
@@ -27,25 +27,25 @@ For a complete, working suite, see [`e2e/testfleet.io`](https://github.com/TestF
 Read the target from the environment, and write the JUnit report, the HTML report, and traces into the artifacts directory. Outside TestFleet the variable is not set, so a local run writes to `test-results/` as usual.
 
 ```ts title="e2e/playwright.config.ts"
-import { defineConfig } from "@playwright/test"
+import { defineConfig } from '@playwright/test'
 
-const artifacts = process.env.TestFleet_ARTIFACTS_DIR ?? "test-results"
+const artifacts = process.env.TestFleet_ARTIFACTS_DIR ?? 'test-results'
 
 export default defineConfig({
-  testDir: "./tests",
+  testDir: './tests',
   // Failed tests stay failed: TestFleet should see what a user would see
   retries: 0,
   reporter: [
-    ["list"],
-    ["junit", { outputFile: `${artifacts}/junit.xml` }],
-    ["html", { outputFolder: `${artifacts}/playwright-report`, open: "never" }],
+    ['list'],
+    ['junit', { outputFile: `${artifacts}/junit.xml` }],
+    ['html', { outputFolder: `${artifacts}/playwright-report`, open: 'never' }],
   ],
   outputDir: `${artifacts}/results`,
   use: {
     baseURL: process.env.BASE_URL,
-    screenshot: "only-on-failure",
-    trace: "retain-on-failure",
-    video: "retain-on-failure",
+    screenshot: 'only-on-failure',
+    trace: 'retain-on-failure',
+    video: 'retain-on-failure',
   },
 })
 ```
@@ -58,7 +58,7 @@ Use Microsoft's Playwright image with the same version as `@playwright/test` in 
 
 ```dockerfile title="e2e/Dockerfile"
 # Keep the version in step with @playwright/test in package.json
-FROM mcr.microsoft.com/playwright:v1.64.1-noble
+FROM mcr.microsoft.com/playwright:v1.66.1-resolute
 
 WORKDIR /suite
 COPY package.json package-lock.json ./

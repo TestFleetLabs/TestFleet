@@ -1,94 +1,98 @@
 ---
 // A landing page section: copy on one side, a visual (code, a diagram) on the other.
 interface Props {
-	title: string;
-	id?: string;
-	flip?: boolean;
+  title: string
+  id?: string
+  flip?: boolean
 }
 
-const { title, id, flip = false } = Astro.props;
+const { title, id, flip = false } = Astro.props
 ---
 
 <section class:list={['tf-section', { flip }]} id={id}>
-	<div class="text">
-		<h2 set:html={title} />
-		<div class="body"><slot /></div>
-	</div>
-	<div class="visual"><slot name="visual" /></div>
+  <div class="text">
+    <h2 set:html={title} />
+    <div class="body">
+      <slot />
+    </div>
+  </div>
+  <div class="visual">
+    <slot name="visual" />
+  </div>
 </section>
 
 <style>
-	.tf-section {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 2rem;
-		align-items: start;
-		padding-block: clamp(3rem, 2rem + 4vw, 5rem);
-		border-top: 1px solid var(--tf-border);
-	}
+  .tf-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+    padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+    border-top: 1px solid var(--tf-border);
+  }
 
-	.text,
-	.visual {
-		min-width: 0;
-	}
+  .text,
+  .visual {
+    min-width: 0;
+  }
 
-	h2 {
-		margin: 0;
-		max-width: 30ch;
-		font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
-		line-height: 1.2;
-		letter-spacing: -0.015em;
-		font-weight: 600;
-		color: var(--sl-color-white);
-		text-wrap: balance;
-	}
+  h2 {
+    margin: 0;
+    max-width: 30ch;
+    font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    color: var(--sl-color-white);
+    text-wrap: balance;
+  }
 
-	.body {
-		margin-top: 1rem;
-		max-width: 36rem;
-		color: var(--sl-color-gray-2);
-		line-height: 1.65;
-	}
+  .body {
+    margin-top: 1rem;
+    max-width: 36rem;
+    color: var(--sl-color-gray-2);
+    line-height: 1.65;
+  }
 
-	.body :global(p + p),
-	.body :global(p + ul),
-	.body :global(ul + p) {
-		margin-top: 0.85rem;
-	}
+  .body :global(p + p),
+  .body :global(p + ul),
+  .body :global(ul + p) {
+    margin-top: 0.85rem;
+  }
 
-	.body :global(ul) {
-		padding-inline-start: 1.1rem;
-	}
+  .body :global(ul) {
+    padding-inline-start: 1.1rem;
+  }
 
-	.body :global(li + li) {
-		margin-top: 0.35rem;
-	}
+  .body :global(li + li) {
+    margin-top: 0.35rem;
+  }
 
-	.body :global(a) {
-		font-weight: 500;
-		text-underline-offset: 0.2em;
-	}
+  .body :global(a) {
+    font-weight: 500;
+    text-underline-offset: 0.2em;
+  }
 
-	.visual :global(.expressive-code) {
-		margin: 0;
-	}
+  .visual :global(.expressive-code) {
+    margin: 0;
+  }
 
-	.visual :global(* + .expressive-code) {
-		margin-top: 0.85rem;
-	}
+  .visual :global(* + .expressive-code) {
+    margin-top: 0.85rem;
+  }
 
-	@media (min-width: 60rem) {
-		.tf-section {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-			gap: 4rem;
-		}
+  @media (min-width: 60rem) {
+    .tf-section {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 4rem;
+    }
 
-		.tf-section.flip {
-			grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-		}
+    .tf-section.flip {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
 
-		.tf-section.flip .text {
-			order: 2;
-		}
-	}
+    .tf-section.flip .text {
+      order: 2;
+    }
+  }
 </style>

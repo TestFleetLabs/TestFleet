@@ -82,8 +82,8 @@ See [Single sign-on](/operate/single-sign-on/).
 
 ## Updates
 
-| Variable       | Default |                                                                                                                                               |
-| -------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Variable       | Default |                                                                                                                                                                                                       |
+| -------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `UPDATE_CHECK` | `true`  | Asks GitHub twice a day for the latest release. When it is newer, admins see a dot on the settings icon and a link to it in their settings. `false` turns it off, for example without internet access |
 
 TestFleet only reads the release's version and link; it never downloads or installs anything. To upgrade, see [Upgrade, back up, maintain](/operate/maintenance/).

@@ -4,7 +4,7 @@
 # BASE_URL (-e BASE_URL=…) is optional and defaults to https://testfleet.io.
 # The base image ships the browsers of exactly one Playwright version: its tag has to match
 # @playwright/test in package.json, or Playwright can't find its browser at runtime.
-FROM mcr.microsoft.com/playwright:v1.64.1-noble
+FROM mcr.microsoft.com/playwright:v1.66.1-resolute
 
 WORKDIR /e2e
 

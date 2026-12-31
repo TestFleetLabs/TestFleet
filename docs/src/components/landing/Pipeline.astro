@@ -2,101 +2,101 @@
 // One pipeline for every run, drawn with HTML so it follows
 // the theme and reflows on a phone.
 
-const triggers = ['Run now', 'Schedule', 'API'];
+const triggers = ['Run now', 'Schedule', 'API']
 const steps = [
-	{ title: 'Queued run', text: 'Every trigger creates the same record' },
-	{ title: 'Dispatcher', text: 'Admits it under the global and per-environment limits' },
-	{ title: 'Container', text: 'Pulled, started, hardened, watched until it exits' },
-	{ title: 'Result', text: 'Exit code and JUnit decide the status; artifacts are kept' },
-];
+  { title: 'Queued run', text: 'Every trigger creates the same record' },
+  { title: 'Dispatcher', text: 'Admits it under the global and per-environment limits' },
+  { title: 'Container', text: 'Pulled, started, hardened, watched until it exits' },
+  { title: 'Result', text: 'Exit code and JUnit decide the status; artifacts are kept' },
+]
 ---
 
 <div class="tf-pipeline not-content">
-	<div class="triggers">
-		<span class="label">Triggers</span>
-		{triggers.map((trigger) => <span class="trigger">{trigger}</span>)}
-	</div>
-	<ol>
-		{
-			steps.map((step, i) => (
-				<li>
-					<span class="num">{i + 1}</span>
-					<div>
-						<strong>{step.title}</strong>
-						<span>{step.text}</span>
-					</div>
-				</li>
-			))
-		}
-	</ol>
+  <div class="triggers">
+    <span class="label">Triggers</span>
+    {triggers.map((trigger) => (
+      <span class="trigger">{trigger}</span>
+    ))}
+  </div>
+  <ol>
+    {steps.map((step, i) => (
+      <li>
+        <span class="num">{i + 1}</span>
+        <div>
+          <strong>{step.title}</strong>
+          <span>{step.text}</span>
+        </div>
+      </li>
+    ))}
+  </ol>
 </div>
 
 <style>
-	.tf-pipeline {
-		border: 1px solid var(--tf-border-strong);
-		border-radius: 6px;
-		background: var(--tf-surface);
-		font-size: var(--sl-text-sm);
-	}
+  .tf-pipeline {
+    border: 1px solid var(--tf-border-strong);
+    border-radius: 6px;
+    background: var(--tf-surface);
+    font-size: var(--sl-text-sm);
+  }
 
-	.triggers {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem;
-		padding: 0.9rem 1.1rem;
-		border-bottom: 1px solid var(--tf-border);
-	}
+  .triggers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--tf-border);
+  }
 
-	.label {
-		margin-inline-end: 0.25rem;
-		color: var(--sl-color-gray-3);
-	}
+  .label {
+    margin-inline-end: 0.25rem;
+    color: var(--sl-color-gray-3);
+  }
 
-	.trigger {
-		padding: 0.15rem 0.6rem;
-		border: 1px solid var(--tf-border-strong);
-		border-radius: 4px;
-		color: var(--sl-color-gray-1);
-		font-weight: 500;
-	}
+  .trigger {
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--tf-border-strong);
+    border-radius: 4px;
+    color: var(--sl-color-gray-1);
+    font-weight: 500;
+  }
 
-	ol {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-	li {
-		display: grid;
-		grid-template-columns: 1.5rem 1fr;
-		gap: 0.75rem;
-		margin: 0;
-		padding: 0.9rem 1.1rem;
-	}
+  li {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0.9rem 1.1rem;
+  }
 
-	li + li {
-		border-top: 1px solid var(--tf-border);
-	}
+  li + li {
+    border-top: 1px solid var(--tf-border);
+  }
 
-	.num {
-		color: var(--sl-color-accent);
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
-	}
+  .num {
+    color: var(--sl-color-accent);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
 
-	li div {
-		display: flex;
-		flex-direction: column;
-		gap: 0.15rem;
-	}
+  li div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
 
-	strong {
-		color: var(--sl-color-white);
-		font-weight: 600;
-	}
+  strong {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
 
-	li div span {
-		color: var(--sl-color-gray-2);
-	}
+  li div span {
+    color: var(--sl-color-gray-2);
+  }
 </style>

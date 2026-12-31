@@ -4,7 +4,7 @@ defmodule TestFleet.MixProject do
   def project do
     [
       app: :testfleet,
-      version: "0.4.6",
+      version: "0.4.7",
       elixir: "~> 1.20",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
@@ -44,13 +44,13 @@ defmodule TestFleet.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:bandit, "~> 1.15.0"},
+      {:bandit, "~> 1.16.0"},
       {:cloak_ecto, "~> 1.3.0"},
       {:credo, "~> 1.7.19", only: [:dev, :test], runtime: false},
       {:crontab, "~> 1.2.1"},
       {:daisyui,
        github: "saadeghi/daisyui",
-       tag: "v5.7.50",
+       tag: "v5.8.3",
        sparse: "packages/bundle",
        app: false,
        compile: false,
@@ -70,23 +70,23 @@ defmodule TestFleet.MixProject do
        compile: false,
        depth: 1},
       {:jason, "~> 1.4.5"},
-      {:lazy_html, ">= 0.1.16", only: :test},
-      {:oban, "~> 2.24.2"},
+      {:lazy_html, ">= 0.1.17", only: :test},
+      {:oban, "~> 2.24.3"},
       # OIDC login
       {:oidcc, "~> 3.9.2"},
-      {:phoenix, "~> 1.8.17"},
+      {:phoenix, "~> 1.8.19"},
       {:phoenix_ecto, "~> 4.7.1"},
       {:phoenix_html, "~> 4.4.0"},
       {:phoenix_live_dashboard, "~> 0.9.1"},
       {:phoenix_live_reload, "~> 1.7.0", only: :dev},
-      {:phoenix_live_view, "~> 1.2.16"},
+      {:phoenix_live_view, "~> 1.2.18"},
       # Password hashing without a C compiler
       {:pbkdf2_elixir, "~> 3.0.0"},
-      {:postgrex, "~> 0.23.0"},
+      {:postgrex, "~> 0.23.1"},
       {:req, "~> 0.7.5"},
-      {:sbom, "~> 0.12.1", only: :dev, runtime: false},
-      {:swoosh, "~> 1.31.0"},
-      {:tailwind, "~> 0.5.2", runtime: Mix.env() == :dev},
+      {:sbom, "~> 0.12.2", only: :dev, runtime: false},
+      {:swoosh, "~> 1.32.0"},
+      {:tailwind, "~> 0.5.3", runtime: Mix.env() == :dev},
       {:telemetry_metrics, "~> 1.2.0"},
       {:telemetry_poller, "~> 1.3.0"},
       {:tz, "~> 0.28.4"}

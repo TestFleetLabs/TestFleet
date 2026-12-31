@@ -10,6 +10,13 @@ Each version lists its changes in this order, leaving out empty sections:
 
 ## Unreleased
 
+## 0.4.7 (2026-12-31)
+
+### Enhancements
+
+- The image is built with Erlang/OTP 29.2.1 on a newer Debian trixie base
+- Update dependencies, among them Phoenix 1.8.19, Phoenix LiveView 1.2.18, Bandit 1.16.0, and Swoosh 1.32.0
+
 ## 0.4.6 (2026-12-09)
 
 ### Enhancements

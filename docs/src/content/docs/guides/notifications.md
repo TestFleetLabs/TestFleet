@@ -115,13 +115,13 @@ Headers:
 Give the channel a signing secret of at least 16 characters, then check every request on the receiver. In Node.js:
 
 ```js
-import { createHmac, timingSafeEqual } from "node:crypto"
+import { createHmac, timingSafeEqual } from 'node:crypto'
 
 function verify(req, rawBody, secret) {
-  const timestamp = req.headers["x-testfleet-timestamp"]
-  const signature = req.headers["x-testfleet-signature"] ?? ""
+  const timestamp = req.headers['x-testfleet-timestamp']
+  const signature = req.headers['x-testfleet-signature'] ?? ''
   const expected =
-    "sha256=" + createHmac("sha256", secret).update(`${timestamp}.${rawBody}`).digest("hex")
+    'sha256=' + createHmac('sha256', secret).update(`${timestamp}.${rawBody}`).digest('hex')
 
   const fresh = Math.abs(Date.now() / 1000 - Number(timestamp)) < 300
   return (

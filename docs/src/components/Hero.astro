@@ -1,60 +1,72 @@
 ---
 // Replaces Starlight's hero (only the landing page has one): the headline, the
 // actions, and a run as the run page shows it. Links get the site's base path.
-import { LinkButton } from '@astrojs/starlight/components';
-import { withBase } from '../lib/links';
+import { LinkButton } from '@astrojs/starlight/components'
 
-const { data } = Astro.locals.starlightRoute.entry;
-const { title = data.title, tagline, actions = [] } = data.hero || {};
+import { withBase } from '../lib/links'
 
-const facts = ['Self-hosted', 'Any test framework', 'amd64 and arm64', 'AGPL-3.0'];
+const { data } = Astro.locals.starlightRoute.entry
+const { title = data.title, tagline, actions = [] } = data.hero || {}
+
+const facts = ['Self-hosted', 'Any test framework', 'amd64 and arm64', 'AGPL-3.0']
 
 const lines: { text: string; kind?: 'ok' | 'skip' | 'muted' | 'masked' | 'summary' }[] = [
-	{ text: 'Running 44 tests using 4 workers', kind: 'muted' },
-	{ text: '  ✓  login › signs in with single sign-on (2.1s)', kind: 'ok' },
-	{ text: '  ✓  checkout › pays with card (4.8s)', kind: 'ok' },
-	{ text: '  ✓  checkout › applies a voucher (3.2s)', kind: 'ok' },
-	{ text: '  -  search › filters by region', kind: 'skip' },
-	{ text: '  ✓  account › updates the address (1.9s)', kind: 'ok' },
-	{ text: 'POST /api/orders  Authorization: Bearer [MASKED]', kind: 'masked' },
-	{ text: '  41 passed, 3 skipped (2.4m)', kind: 'summary' },
-];
+  { text: 'Running 44 tests using 4 workers', kind: 'muted' },
+  { text: '  ✓  login › signs in with single sign-on (2.1s)', kind: 'ok' },
+  { text: '  ✓  checkout › pays with card (4.8s)', kind: 'ok' },
+  { text: '  ✓  checkout › applies a voucher (3.2s)', kind: 'ok' },
+  { text: '  -  search › filters by region', kind: 'skip' },
+  { text: '  ✓  account › updates the address (1.9s)', kind: 'ok' },
+  { text: 'POST /api/orders  Authorization: Bearer [MASKED]', kind: 'masked' },
+  { text: '  41 passed, 3 skipped (2.4m)', kind: 'summary' },
+]
 ---
 
 <section class="tf-hero">
-	<div class="copy">
-		<h1 id="_top" data-page-title set:html={title} />
-		{tagline && <p class="tagline" set:html={tagline} />}
-		{
-			actions.length > 0 && (
-				<div class="actions">
-					{actions.map(({ link, text, variant, icon }) => (
-						<LinkButton href={withBase(link)} variant={variant} icon={icon?.name}>
-							{text}
-						</LinkButton>
-					))}
-				</div>
-			)
-		}
-		<ul class="facts" aria-label="At a glance">
-			{facts.map((fact) => <li>{fact}</li>)}
-		</ul>
-	</div>
+  <div class="copy">
+    <h1 id="_top" data-page-title set:html={title} />
+    {tagline && <p class="tagline" set:html={tagline} />}
+    {actions.length > 0 && (
+      <div class="actions">
+        {actions.map(({ link, text, variant, icon }) => (
+          <LinkButton href={withBase(link)} variant={variant} icon={icon?.name}>
+            {text}
+          </LinkButton>
+        ))}
+      </div>
+    )}
+    <ul class="facts" aria-label="At a glance">
+      {facts.map((fact) => (
+        <li>{fact}</li>
+      ))}
+    </ul>
+  </div>
 
-	<figure class="run not-content" aria-label="A run of a Playwright suite in TestFleet">
-		<header class="run-head">
-			<div class="run-title">
-				<strong>Run #1842</strong>
-				<span>customer-portal / e2e / staging</span>
-			</div>
-			<span class="status">passed</span>
-		</header>
-		<dl class="run-meta">
-			<div><dt>Image</dt><dd><code>ghcr.io/acme/portal-e2e:1.4.2</code></dd></div>
-			<div><dt>Trigger</dt><dd>CI pipeline</dd></div>
-			<div><dt>Duration</dt><dd>2m 24s</dd></div>
-		</dl>
-		<pre class="log" tabindex="0"><code>{
+  <figure class="run not-content" aria-label="A run of a Playwright suite in TestFleet">
+    <header class="run-head">
+      <div class="run-title">
+        <strong>Run #1842</strong>
+        <span>customer-portal / e2e / staging</span>
+      </div>
+      <span class="status">passed</span>
+    </header>
+    <dl class="run-meta">
+      <div>
+        <dt>Image</dt>
+        <dd>
+          <code>ghcr.io/acme/portal-e2e:1.4.2</code>
+        </dd>
+      </div>
+      <div>
+        <dt>Trigger</dt>
+        <dd>CI pipeline</dd>
+      </div>
+      <div>
+        <dt>Duration</dt>
+        <dd>2m 24s</dd>
+      </div>
+    </dl>
+    <pre class="log" tabindex="0"><code>{
 			lines.map((line, i) => (
 				<span class={`line ${line.kind ?? ''}`}>
 					<span class="seq" aria-hidden="true">{i + 1}</span>
@@ -64,260 +76,266 @@ const lines: { text: string; kind?: 'ok' | 'skip' | 'muted' | 'masked' | 'summar
 				</span>
 			))
 		}</code></pre>
-		<footer class="run-foot">
-			<span class="count"><strong class="ok">41</strong> passed</span>
-			<span class="count"><strong>0</strong> failed</span>
-			<span class="count"><strong>3</strong> skipped</span>
-			<span class="artifacts">junit.xml, playwright-report/, 2 traces</span>
-		</footer>
-	</figure>
+    <footer class="run-foot">
+      <span class="count">
+        <strong class="ok">41</strong> passed
+      </span>
+      <span class="count">
+        <strong>0</strong> failed
+      </span>
+      <span class="count">
+        <strong>3</strong> skipped
+      </span>
+      <span class="artifacts">junit.xml, playwright-report/, 2 traces</span>
+    </footer>
+  </figure>
 </section>
 
 <style>
-	.tf-hero {
-		display: grid;
-		/* minmax(0, …): the log's unwrapped lines must scroll, not widen the page */
-		grid-template-columns: minmax(0, 1fr);
-		gap: 2.5rem;
-		align-items: center;
-		padding-block: 1.5rem 0.5rem;
-	}
+  .tf-hero {
+    display: grid;
+    /* minmax(0, …): the log's unwrapped lines must scroll, not widen the page */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+    padding-block: 1.5rem 0.5rem;
+  }
 
-	.copy {
-		min-width: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-	}
+  .copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-	h1 {
-		margin: 0;
-		max-width: 18ch;
-		font-size: clamp(2rem, 1.35rem + 2.2vw, 3rem);
-		line-height: 1.12;
-		letter-spacing: -0.022em;
-		font-weight: 600;
-		color: var(--sl-color-white);
-		text-wrap: balance;
-	}
+  h1 {
+    margin: 0;
+    max-width: 18ch;
+    font-size: clamp(2rem, 1.35rem + 2.2vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.022em;
+    font-weight: 600;
+    color: var(--sl-color-white);
+    text-wrap: balance;
+  }
 
-	/* The second sentence, in the secondary text colour */
-	h1 :global(.second) {
-		color: var(--sl-color-gray-3);
-	}
+  /* The second sentence, in the secondary text colour */
+  h1 :global(.second) {
+    color: var(--sl-color-gray-3);
+  }
 
-	.tagline {
-		margin: 1.25rem 0 0;
-		max-width: 34rem;
-		font-size: var(--sl-text-lg);
-		line-height: 1.6;
-		color: var(--sl-color-gray-2);
-	}
+  .tagline {
+    margin: 1.25rem 0 0;
+    max-width: 34rem;
+    font-size: var(--sl-text-lg);
+    line-height: 1.6;
+    color: var(--sl-color-gray-2);
+  }
 
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 2rem;
-	}
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
 
-	/* A two-column grid (no separators to dangle), one line with middots on wide screens */
-	.facts {
-		display: grid;
-		grid-template-columns: repeat(2, max-content);
-		gap: 0.35rem 1.5rem;
-		margin: 2rem 0 0;
-		padding: 1.25rem 0 0;
-		border-top: 1px solid var(--tf-border);
-		list-style: none;
-		color: var(--sl-color-gray-3);
-		font-size: var(--sl-text-sm);
-	}
+  /* A two-column grid (no separators to dangle), one line with middots on wide screens */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.35rem 1.5rem;
+    margin: 2rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--tf-border);
+    list-style: none;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
 
-	.facts li {
-		margin: 0;
-	}
+  .facts li {
+    margin: 0;
+  }
 
-	/* From 75rem the copy column is wide enough for the whole line */
-	@media (min-width: 75rem) {
-		.facts {
-			display: flex;
-			gap: 0.6rem;
-		}
+  /* From 75rem the copy column is wide enough for the whole line */
+  @media (min-width: 75rem) {
+    .facts {
+      display: flex;
+      gap: 0.6rem;
+    }
 
-		.facts li:not(:last-child)::after {
-			content: '·';
-			margin-inline-start: 0.6rem;
-			color: var(--sl-color-gray-4);
-		}
-	}
+    .facts li:not(:last-child)::after {
+      content: '·';
+      margin-inline-start: 0.6rem;
+      color: var(--sl-color-gray-4);
+    }
+  }
 
-	/* The run, as the app's run page shows it */
-	.run {
-		margin: 0;
-		min-width: 0;
-		border: 1px solid var(--tf-border-strong);
-		border-radius: 6px;
-		background: var(--tf-surface);
-		box-shadow: 0 12px 32px -20px rgb(0 0 0 / 0.45);
-		overflow: hidden;
-		font-size: var(--sl-text-sm);
-	}
+  /* The run, as the app's run page shows it */
+  .run {
+    margin: 0;
+    min-width: 0;
+    border: 1px solid var(--tf-border-strong);
+    border-radius: 6px;
+    background: var(--tf-surface);
+    box-shadow: 0 12px 32px -20px rgb(0 0 0 / 0.45);
+    overflow: hidden;
+    font-size: var(--sl-text-sm);
+  }
 
-	.run-head {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.9rem 1.1rem;
-		border-bottom: 1px solid var(--tf-border);
-	}
+  .run-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--tf-border);
+  }
 
-	.run-title {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.15rem 0.75rem;
-		min-width: 0;
-	}
+  .run-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.75rem;
+    min-width: 0;
+  }
 
-	.run-title strong {
-		color: var(--sl-color-white);
-		font-weight: 600;
-	}
+  .run-title strong {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
 
-	.run-title span {
-		color: var(--sl-color-gray-3);
-	}
+  .run-title span {
+    color: var(--sl-color-gray-3);
+  }
 
-	.status {
-		flex: none;
-		padding: 0.1rem 0.55rem;
-		border: 1px solid color-mix(in srgb, var(--tf-passed) 45%, transparent);
-		border-radius: 4px;
-		background: color-mix(in srgb, var(--tf-passed) 12%, transparent);
-		color: var(--tf-passed);
-		font-size: var(--sl-text-xs);
-		font-weight: 600;
-	}
+  .status {
+    flex: none;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--tf-passed) 45%, transparent);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--tf-passed) 12%, transparent);
+    color: var(--tf-passed);
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+  }
 
-	.run-meta {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), auto));
-		justify-content: start;
-		gap: 0.5rem 2rem;
-		margin: 0;
-		padding: 0.85rem 1.1rem;
-	}
+  .run-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), auto));
+    justify-content: start;
+    gap: 0.5rem 2rem;
+    margin: 0;
+    padding: 0.85rem 1.1rem;
+  }
 
-	.run-meta div {
-		min-width: 0;
-	}
+  .run-meta div {
+    min-width: 0;
+  }
 
-	.run-meta dt {
-		color: var(--sl-color-gray-3);
-		font-size: var(--sl-text-xs);
-	}
+  .run-meta dt {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
 
-	.run-meta dd {
-		margin: 0.1rem 0 0;
-		color: var(--sl-color-gray-1);
-		overflow-wrap: anywhere;
-	}
+  .run-meta dd {
+    margin: 0.1rem 0 0;
+    color: var(--sl-color-gray-1);
+    overflow-wrap: anywhere;
+  }
 
-	.run-meta code {
-		padding: 0;
-		background: none;
-		font-size: 0.8rem;
-	}
+  .run-meta code {
+    padding: 0;
+    background: none;
+    font-size: 0.8rem;
+  }
 
-	.log {
-		margin: 0;
-		padding: 0.85rem 1.1rem;
-		border-block: 1px solid var(--tf-border);
-		border-inline: 0;
-		border-radius: 0;
-		background: var(--tf-code);
-		overflow-x: auto;
-		line-height: 1.7;
-	}
+  .log {
+    margin: 0;
+    padding: 0.85rem 1.1rem;
+    border-block: 1px solid var(--tf-border);
+    border-inline: 0;
+    border-radius: 0;
+    background: var(--tf-code);
+    overflow-x: auto;
+    line-height: 1.7;
+  }
 
-	.log code {
-		display: grid;
-		padding: 0;
-		background: none;
-		color: var(--sl-color-gray-2);
-		font-size: 0.78rem;
-	}
+  .log code {
+    display: grid;
+    padding: 0;
+    background: none;
+    color: var(--sl-color-gray-2);
+    font-size: 0.78rem;
+  }
 
-	/* Flex, so the template's whitespace between the spans does not render */
-	.line {
-		display: flex;
-		white-space: nowrap;
-	}
+  /* Flex, so the template's whitespace between the spans does not render */
+  .line {
+    display: flex;
+    white-space: nowrap;
+  }
 
-	.seq {
-		flex: none;
-		width: 2.2em;
-		color: var(--sl-color-gray-4);
-		font-variant-numeric: tabular-nums;
-		user-select: none;
-	}
+  .seq {
+    flex: none;
+    width: 2.2em;
+    color: var(--sl-color-gray-4);
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
 
-	.text {
-		white-space: pre;
-	}
+  .text {
+    white-space: pre;
+  }
 
-	.line.ok .text {
-		color: var(--tf-passed);
-	}
+  .line.ok .text {
+    color: var(--tf-passed);
+  }
 
-	.line.skip .text,
-	.line.muted .text {
-		color: var(--sl-color-gray-3);
-	}
+  .line.skip .text,
+  .line.muted .text {
+    color: var(--sl-color-gray-3);
+  }
 
-	.line.summary .text {
-		color: var(--sl-color-white);
-		font-weight: 600;
-	}
+  .line.summary .text {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
 
-	.line mark {
-		padding: 0 0.2rem;
-		border-radius: 3px;
-		background: color-mix(in srgb, var(--tf-error) 16%, transparent);
-		color: var(--tf-error);
-	}
+  .line mark {
+    padding: 0 0.2rem;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--tf-error) 16%, transparent);
+    color: var(--tf-error);
+  }
 
-	.run-foot {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.35rem 1.25rem;
-		padding: 0.8rem 1.1rem;
-		color: var(--sl-color-gray-3);
-	}
+  .run-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    padding: 0.8rem 1.1rem;
+    color: var(--sl-color-gray-3);
+  }
 
-	.count strong {
-		color: var(--sl-color-white);
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
-	}
+  .count strong {
+    color: var(--sl-color-white);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
 
-	.count strong.ok {
-		color: var(--tf-passed);
-	}
+  .count strong.ok {
+    color: var(--tf-passed);
+  }
 
-	.artifacts {
-		margin-inline-start: auto;
-		font-size: var(--sl-text-xs);
-	}
+  .artifacts {
+    margin-inline-start: auto;
+    font-size: var(--sl-text-xs);
+  }
 
-	@media (min-width: 60rem) {
-		.tf-hero {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-			gap: 4rem;
-			padding-block: clamp(2.5rem, 1.5rem + 5vmin, 4.5rem) 1rem;
-		}
-	}
+  @media (min-width: 60rem) {
+    .tf-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 4rem;
+      padding-block: clamp(2.5rem, 1.5rem + 5vmin, 4.5rem) 1rem;
+    }
+  }
 </style>

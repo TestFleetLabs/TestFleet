@@ -1,55 +1,57 @@
 ---
 // "Whatever your suite uses": TestFleet only sees a container.
-const names = ['Playwright', 'Cypress', 'Selenium', 'pytest', 'Jest', 'xUnit', 'k6'];
+const names = ['Playwright', 'Cypress', 'Selenium', 'pytest', 'Jest', 'xUnit', 'k6']
 ---
 
 <div class="tf-frameworks not-content">
-	<p>
-		<span class="lead">Runs any suite that fits in a container:</span>
-		<span class="names">
-			{names.map((name) => <span class="name">{name}</span>)}
-			<span class="name">or a shell script</span>
-		</span>
-	</p>
+  <p>
+    <span class="lead">Runs any suite that fits in a container:</span>
+    <span class="names">
+      {names.map((name) => (
+        <span class="name">{name}</span>
+      ))}
+      <span class="name">or a shell script</span>
+    </span>
+  </p>
 </div>
 
 <style>
-	.tf-frameworks {
-		padding-block: 2.5rem 3rem;
-	}
+  .tf-frameworks {
+    padding-block: 2.5rem 3rem;
+  }
 
-	p {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.5rem 1.25rem;
-		margin: 0;
-		color: var(--sl-color-gray-3);
-		font-size: var(--sl-text-sm);
-	}
+  p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+    margin: 0;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
 
-	/* On a phone the lead sits on its own line above the names */
-	.lead {
-		flex-basis: 100%;
-	}
+  /* On a phone the lead sits on its own line above the names */
+  .lead {
+    flex-basis: 100%;
+  }
 
-	.names {
-		display: contents;
-	}
+  .names {
+    display: contents;
+  }
 
-	@media (min-width: 50rem) {
-		.lead {
-			flex-basis: auto;
-		}
-	}
+  @media (min-width: 50rem) {
+    .lead {
+      flex-basis: auto;
+    }
+  }
 
-	.name {
-		color: var(--sl-color-gray-1);
-		font-weight: 500;
-	}
+  .name {
+    color: var(--sl-color-gray-1);
+    font-weight: 500;
+  }
 
-	.name:last-child {
-		color: var(--sl-color-gray-3);
-		font-weight: 400;
-	}
+  .name:last-child {
+    color: var(--sl-color-gray-3);
+    font-weight: 400;
+  }
 </style>

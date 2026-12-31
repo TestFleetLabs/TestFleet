@@ -3,7 +3,7 @@ title: Run tests from a pipeline
 description: Start a TestFleet run after a deployment, stream its log into the job, and fail the job unless the tests passed.
 ---
 
-import { Steps, Tabs, TabItem, Aside } from "@astrojs/starlight/components"
+import { Steps, Tabs, TabItem, Aside } from '@astrojs/starlight/components'
 
 A deployment pipeline can hand its freshly deployed environment to TestFleet, wait for the result, and fail when the tests fail:
 
@@ -59,14 +59,14 @@ TestFleet: run 1842 passed (41 passed, 0 failed, 3 skipped)
 | `staging`         | The environment's slug                                                                                       |
 | `1.4.2`           | Optional: the E2E image's new tag. The test definition is updated first. Without it, the current image runs. |
 
-| Environment variable           |                                                                         |
-| ------------------------------ | ----------------------------------------------------------------------- |
-| `TESTFLEET_URL`                | TestFleet's address                                                     |
-| `TESTFLEET_TOKEN`              | The API token                                                           |
-| `TESTFLEET_POLL_SECONDS`       | How often to check the run, default `5`                                 |
-| `TESTFLEET_DEPLOYMENT_VERSION` | The deployed version, default the tag argument                          |
-| `TESTFLEET_DEPLOYMENT_COMMIT`  | The deployed commit, default the CI system's commit                     |
-| `TESTFLEET_DEPLOYMENT_URL`     | A link for the deployment, default the CI system's pipeline run         |
+| Environment variable           |                                                                 |
+| ------------------------------ | --------------------------------------------------------------- |
+| `TESTFLEET_URL`                | TestFleet's address                                             |
+| `TESTFLEET_TOKEN`              | The API token                                                   |
+| `TESTFLEET_POLL_SECONDS`       | How often to check the run, default `5`                         |
+| `TESTFLEET_DEPLOYMENT_VERSION` | The deployed version, default the tag argument                  |
+| `TESTFLEET_DEPLOYMENT_COMMIT`  | The deployed commit, default the CI system's commit             |
+| `TESTFLEET_DEPLOYMENT_URL`     | A link for the deployment, default the CI system's pipeline run |
 
 **What was deployed.** The script tells TestFleet which version and commit the run tests, with a link to the pipeline run. The run page shows them, compares them with the earlier run, and notifications name them, so a red run leads straight to the deploy before it. In GitHub Actions, GitLab CI, Azure Pipelines, and Jenkins, the commit and the link are found in the CI system's own variables without any setup; elsewhere, or to report something else, set the variables above. A commit found in the CI system's variables is only sent when it looks like a commit hash, so an unusual value never keeps the tests from running.
 
@@ -109,7 +109,7 @@ e2e:
 ```yaml title=".gitlab-ci.yml"
 e2e:staging:
   stage: verify
-  needs: ["deploy:staging"]
+  needs: ['deploy:staging']
   resource_group: staging
   image: alpine:3.22
   before_script:

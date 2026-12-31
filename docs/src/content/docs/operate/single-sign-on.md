@@ -58,11 +58,11 @@ Create an OpenID Connect client with **Client authentication** on, the redirect 
 
 ## Who gets in
 
-| Setting                                       | Effect                                                                                                            |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Setting                                       | Effect                                                                                                              |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | `OIDC_USER_PROVISIONING=true` (default)       | Anyone the provider lets through gets a **member** account on first login. Admins promote them on the Members page. |
-| `OIDC_ALLOWED_DOMAINS=example.com,example.at` | With provisioning: only these email domains get an account                                                        |
-| `OIDC_USER_PROVISIONING=false`                | Only invited users can log in with the provider                                                                   |
+| `OIDC_ALLOWED_DOMAINS=example.com,example.at` | With provisioning: only these email domains get an account                                                          |
+| `OIDC_USER_PROVISIONING=false`                | Only invited users can log in with the provider                                                                     |
 
 Users are matched by the provider's subject identifier, not by email, so a changed email address does not create a second account.
 

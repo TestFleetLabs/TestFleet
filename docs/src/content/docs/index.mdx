@@ -17,12 +17,12 @@ hero:
       variant: secondary
 ---
 
-import Frameworks from "../../components/landing/Frameworks.astro"
-import Features from "../../components/landing/Features.astro"
-import Section from "../../components/landing/Section.astro"
-import Pipeline from "../../components/landing/Pipeline.astro"
-import Statuses from "../../components/landing/Statuses.astro"
-import CallToAction from "../../components/landing/CallToAction.astro"
+import Frameworks from '../../components/landing/Frameworks.astro'
+import Features from '../../components/landing/Features.astro'
+import Section from '../../components/landing/Section.astro'
+import Pipeline from '../../components/landing/Pipeline.astro'
+import Statuses from '../../components/landing/Statuses.astro'
+import CallToAction from '../../components/landing/CallToAction.astro'
 
 <Frameworks />
 
@@ -44,7 +44,7 @@ That is the whole contract. Playwright, Cypress, pytest, or a shell script all f
 <Fragment slot="visual">
 
 ```dockerfile title="Dockerfile" wrap hangingIndent=2
-FROM mcr.microsoft.com/playwright:v1.56.0-noble
+FROM mcr.microsoft.com/playwright:v1.66.1-resolute
 WORKDIR /suite
 COPY package*.json ./
 RUN npm ci

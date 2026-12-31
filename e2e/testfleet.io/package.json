@@ -11,11 +11,15 @@
     "fmt:check": "oxfmt --check"
   },
   "dependencies": {
-    "@playwright/test": "1.64.1"
+    "@playwright/test": "1.66.1"
   },
   "devDependencies": {
-    "@types/node": "26.6.5",
-    "oxfmt": "0.73.0",
-    "oxlint": "1.88.0"
+    "@types/node": "26.6.12",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0"
+  },
+  "engines": {
+    "node": "26",
+    "npm": "11"
   }
 }

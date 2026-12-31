@@ -86,11 +86,11 @@ A pipeline that just deployed can say what, so a failure traces back to the depl
 }
 ```
 
-| Field     |                                                                                                    |
-| --------- | -------------------------------------------------------------------------------------------------- |
-| `version` | The application's version, up to 100 characters                                                    |
-| `commit`  | The commit hash, 7 to 64 hexadecimal characters                                                    |
-| `url`     | A link to the pipeline run, the release, or the commit; an absolute `http` or `https` URL          |
+| Field     |                                                                                           |
+| --------- | ----------------------------------------------------------------------------------------- |
+| `version` | The application's version, up to 100 characters                                           |
+| `commit`  | The commit hash, 7 to 64 hexadecimal characters                                           |
+| `url`     | A link to the pipeline run, the release, or the commit; an absolute `http` or `https` URL |
 
 Every field is optional and may be `null`. The run page shows the deployment under its title and compares it with the earlier run in its Changes panel; the runs list and notifications name it. TestFleet records what it is told and does not check it.
 
